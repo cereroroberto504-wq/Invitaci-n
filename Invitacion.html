@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Te tengo una propuesta 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #f8c8dc, #fce4ec);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #8d4264;
+}
+
+.container {
+    background: rgba(255,255,255,.94);
+    width: 100%;
+    max-width: 480px;
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 35px #d77ba655;
+    animation: aparecer .5s ease;
+}
+
+@keyframes aparecer {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    color: #d84c87;
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.decoracion {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+button {
+    border: none;
+    padding: 14px 22px;
+    border-radius: 15px;
+    background: #f48fb1;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 7px;
+    transition: .2s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    background: #e85d94;
+}
+
+.secundario {
+    background: #c9a0b4;
+}
+
+.opcion {
+    display: block;
+    width: 100%;
+    background: #fff0f6;
+    border: 2px solid #f4b6ce;
+    color: #a34470;
+    padding: 17px 12px;
+    border-radius: 15px;
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.opcion:hover, .opcion.seleccionado {
+    background: #f7a9c8;
+    color: white;
+}
+
+input[type="time"] {
+    display: block;
+    margin: 15px auto;
+    padding: 13px;
+    border-radius: 12px;
+    border: 2px solid #f4b6ce;
+    color: #a34470;
+    font-size: 18px;
+}
+
+.oculto {
+    display: none;
+}
+
+.mensaje {
+    font-size: 21px;
+    color: #d84c87;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.admin {
+    max-width: 750px;
+}
+
+.respuesta {
+    background: #fff0f6;
+    padding: 18px;
+    border-radius: 15px;
+    margin: 15px 0;
+    text-align: left;
+    border-left: 5px solid #ee91b5;
+    overflow-wrap: anywhere;
+}
+
+.respuesta p {
+    margin: 7px 0;
+}
+
+.admin input {
+    padding: 12px;
+    border: 2px solid #f4b6ce;
+    border-radius: 10px;
+    margin: 8px;
+}
+
+.corazon {
+    color: #ed5c96;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="pagina">
+
+    <!-- INICIO -->
+    <section id="inicio">
+        <div class="decoracion">💗 💐</div>
+        <h1>Te tengo una propuesta</h1>
+        <p>Hay algo que me gustaría preguntarte...</p>
+
+        <button onclick="mostrar('pregunta')">
+            Continuar 💕
+        </button>
+
+        <button class="secundario" onclick="salir()">
+            Salir
+        </button>
+    </section>
+
+    <!-- PREGUNTA PRINCIPAL -->
+    <section id="pregunta" class="oculto">
+        <div class="decoracion"></div>
+        <h2>¿Te gustaría salir conmigo?</h2>
+
+        <button onclick="mostrar('aceptacion')">
+            Sí 💗
+        </button>
+
+        <button class="secundario" onclick="rechazar()">
+            No
+        </button>
+    </section>
+
+    <!-- SEGUNDA ACEPTACION -->
+    <section id="aceptacion" class="oculto">
+        <div class="decoracion">🌷</div>
+        <h2>¿Entonces qué dices?</h2>
+
+        <button class="opcion" onclick="guardarAceptacion()">
+            Sí, acepto y me encantaría 💗
+        </button>
+
+        <button class="opcion" onclick="odio()">
+            Al chile no, muerte alv 💀
+        </button>
+    </section>
+
+    <!-- PLANES -->
+    <section id="planes" class="oculto">
+        <div class="decoracion">🌸</div>
+        <h2>¡Increíble elección!</h2>
+        <p>Ahora elige nuestro plan:</p>
+
+        <button class="opcion" onclick="elegirPlan('Un picnic')">
+            🧺 Plan 1: Un picnic
+        </button>
+
+        <button class="opcion" onclick="elegirPlan('Ir al cine')">
+            🎬 Plan 2: Ir al cine
+        </button>
+
+        <button class="opcion" onclick="elegirPlan('Una cafetería kawaii')">
+            ☕ Plan 3: Una cafetería kawaii
+        </button>
+
+        <button class="opcion" onclick="elegirPlan('Ir al zoológico')">
+            🦁 Plan 4: Ir al zoológico
+        </button>
+    </section>
+
+    <!-- DIA -->
+    <section id="dia" class="oculto">
+        <div class="decoracion">📅💗</div>
+        <h2>¿Qué día quieres salir?</h2>
+
+        <button class="opcion" onclick="elegirDia('Martes')">
+            Martes
+        </button>
+
+        <button class="opcion" onclick="elegirDia('Miércoles')">
+            Miércoles
+        </button>
+
+        <button class="opcion" onclick="elegirDia('Jueves')">
+            Jueves
+        </button>
+    </section>
+
+    <!-- HORA -->
+    <section id="hora" class="oculto">
+        <div class="decoracion">⏰🌷</div>
+        <h2>¿A qué hora te gustaría nuestra cita?</h2>
+        <p>Elige la hora que más te guste.</p>
+
+        <input type="time" id="horaCita">
+
+        <button onclick="finalizar()">
+            Confirmar mi elección 💗
+        </button>
+    </section>
+
+    <!-- FINAL -->
+    <section id="final" class="oculto">
+        <div class="decoracion">🥰</div>
+        <h1>¡Tenemos una cita!</h1>
+
+        <p class="mensaje">
+            ¡Gracias por aceptar la cita!
+        </p>
+
+        <p>
+            Te amo mucho y estoy muy feliz de poder compartir
+            este momento contigo. 💗
+        </p>
+
+        <p id="resumen"></p>
+
+        <p>Será un día muy especial. 🌸</p>
+    </section>
+
+    <!-- RECHAZO -->
+    <section id="rechazo" class="oculto">
+        <div class="decoracion">💔</div>
+        <h2>Bueno... está bien.</h2>
+        <p>Gracias por responder. 💗</p>
+    </section>
+
+    <section id="odio" class="oculto">
+        <div class="decoracion">💔</div>
+        <h2>Ok, me odias.</h2>
+        <p>Mi corazón se ha roto en mil pedacitos.</p>
+    </section>
+
+    <section id="salida" class="oculto">
+        <div class="decoracion"></div>
+        <h2>Hasta luego 💗</h2>
+    </section>
+
+</div>
+
+<script>
+
+// DATOS DE LA RESPUESTA
+let respuesta = {
+    respuestaInicial: "",
+    aceptacion: "",
+    plan: "",
+    dia: "",
+    hora: "",
+    fechaRespuesta: ""
+};
+
+// MOSTRAR APARTADOS
+function mostrar(id) {
+    document.querySelectorAll('#pagina section').forEach(s => {
+        s.classList.add('oculto');
+    });
+
+    document.getElementById(id).classList.remove('oculto');
+}
+
+// SALIR
+function salir() {
+    mostrar('salida');
+}
+
+// RECHAZAR INVITACION
+function rechazar() {
+    respuesta.respuestaInicial = "No";
+    guardar();
+    mostrar('rechazo');
+}
+
+// ACEPTAR PRIMERA PREGUNTA
+function guardarAceptacion() {
+    respuesta.respuestaInicial = "Sí";
+    respuesta.aceptacion = "Sí, acepto y me encantaría";
+    mostrar('planes');
+}
+
+// RECHAZAR SEGUNDA PREGUNTA
+function odio() {
+    respuesta.respuestaInicial = "Sí";
+    respuesta.aceptacion = "Al chile no, muerte alv";
+    guardar();
+    mostrar('odio');
+}
+
+// ELEGIR PLAN
+function elegirPlan(plan) {
+    respuesta.plan = plan;
+    mostrar('dia');
+}
+
+// ELEGIR DIA
+function elegirDia(dia) {
+    respuesta.dia = dia;
+    mostrar('hora');
+}
+
+// GUARDAR RESPUESTA
+function guardar() {
+    let respuestas = JSON.parse(
+        localStorage.getItem('respuestasCitas') || '[]'
+    );
+
+    respuesta.fechaRespuesta = new Date().toLocaleString('es-MX');
+
+    respuestas.push({...respuesta});
+
+    localStorage.setItem(
+        'respuestasCitas',
+        JSON.stringify(respuestas)
+    );
+}
+
+// FINALIZAR
+function finalizar() {
+    const hora = document.getElementById('horaCita').value;
+
+    if (!hora) {
+        alert('Por favor, elige una hora 💗');
+        return;
+    }
+
+    respuesta.hora = hora;
+
+    guardar();
+
+    document.getElementById('resumen').innerHTML =
+        `💗 Nuestro plan: ${respuesta.plan}<br>
+         📅 Día: ${respuesta.dia}<br>
+         ⏰ Hora: ${respuesta.hora}`;
+
+    mostrar('final');
+}
+
+</script>
+
+</body>
+</html>
+
